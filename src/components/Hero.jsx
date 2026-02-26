@@ -99,9 +99,9 @@ export default function Hero() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 1.2, duration: 1.5 }}
-            className="text-center mt-6"
+            className="text-center mt-6 px-4"
           >
-            <h1 className="text-white font-roboto-slab font-black text-3xl md:text-5xl uppercase tracking-wider">
+            <h1 className="text-white font-roboto-slab font-black text-2xl md:text-5xl uppercase tracking-wider leading-tight">
               ARRIVAL IS THE ONLY <span className="text-red-600 drop-shadow-[0_0_20px_#FF0033] animate-pulse">SURVIVAL</span>
             </h1>
           </motion.div>
@@ -147,44 +147,45 @@ export default function Hero() {
         </div>
       </motion.div>
 
-      {/* Register Here Button - Bottom Left */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 2.8, duration: 1 }}
-        className="hero-register-btn"
-      >
-        <a
-          href="https://unstop.com/hackathons/train-z-converges26-r-c-patel-institute-of-technology-shirpur-maharashtra-1648158"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-101 !w-auto !min-w-0 !py-2 !px-5 !text-sm !tracking-[0.4em] font-roboto-slab font-black"
+      {/* Action Buttons Section */}
+      <div className="hero-actions-container z-40">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 2.8, duration: 1 }}
+          className="hero-action-item"
         >
-          <svg>
-            <rect x="0" y="0" width="100%" height="100%"></rect>
-          </svg>
-          <span>REGISTER HERE</span>
-        </a>
-      </motion.div>
+          <a
+            href="https://unstop.com/hackathons/train-z-converges26-r-c-patel-institute-of-technology-shirpur-maharashtra-1648158"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-101 !w-full md:!w-auto !min-w-0 !py-2 !px-5 !text-xs md:!text-sm !tracking-[0.4em] font-roboto-slab font-black"
+          >
+            <svg>
+              <rect x="0" y="0" width="100%" height="100%"></rect>
+            </svg>
+            <span>REGISTER HERE</span>
+          </a>
+        </motion.div>
 
-      {/* Download Brochure Button - Bottom Right */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 2.8, duration: 1 }}
-        className="hero-brochure-btn"
-      >
-        <a
-          href={brochure}
-          download="TrainZ_Mission_Brief.pdf"
-          className="btn-101 !w-auto !min-w-0 !py-2 !px-5 !text-sm !tracking-[0.4em] font-roboto-slab font-black"
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 2.8, duration: 1 }}
+          className="hero-action-item"
         >
-          <svg>
-            <rect x="0" y="0" width="100%" height="100%"></rect>
-          </svg>
-          <span>DOWNLOAD BROCHURE</span>
-        </a>
-      </motion.div>
+          <a
+            href={brochure}
+            download="TrainZ_Mission_Brief.pdf"
+            className="btn-101 !w-full md:!w-auto !min-w-0 !py-2 !px-5 !text-xs md:!text-sm !tracking-[0.4em] font-roboto-slab font-black"
+          >
+            <svg>
+              <rect x="0" y="0" width="100%" height="100%"></rect>
+            </svg>
+            <span>DOWNLOAD BROCHURE</span>
+          </a>
+        </motion.div>
+      </div>
 
       {/* Mission Controller Status Indicator */}
       <motion.div
