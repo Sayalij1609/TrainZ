@@ -155,7 +155,7 @@ export default function Hero() {
         className="hero-register-btn"
       >
         <a
-          href="https://converges.rcpit.ac.in/events/1772000508269"
+          href="https://unstop.com/hackathons/train-z-converges26-r-c-patel-institute-of-technology-shirpur-maharashtra-1648158"
           target="_blank"
           rel="noopener noreferrer"
           className="btn-101 !w-auto !min-w-0 !py-2 !px-5 !text-sm !tracking-[0.4em] font-roboto-slab font-black"
