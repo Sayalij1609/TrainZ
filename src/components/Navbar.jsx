@@ -66,9 +66,9 @@ export default function Navbar() {
         : 'bg-transparent'
         }`}
     >
-      <div className="max-w-[1800px] mx-auto px-8 py-4 flex items-center justify-between">
+      <div className="max-w-[1800px] mx-auto px-8 py-3 flex items-center justify-between">
         {/* Logo Section - Shifted Right with ml-12 */}
-        <Link to="home" smooth={true} duration={500} className="cursor-pointer group ml-12 flex-shrink-0">
+        <Link to="home" smooth={true} duration={500} className="cursor-pointer group ml-8 flex-shrink-0">
           <motion.img
             src={logo}
             alt="TrainZ Logo"
@@ -82,13 +82,13 @@ export default function Navbar() {
             }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
             whileHover={{ scale: 1.1, filter: 'drop-shadow(0 0 30px rgba(255,0,33,0.8))' }}
-            className="h-20 w-auto transition-all duration-300"
+            className="h-16 w-auto transition-all duration-300"
           />
         </Link>
 
         {/* Desktop Navigation - Centered & Bold with Red Effect */}
         <div className="flex-grow flex justify-center ml-10">
-          <ul className="hidden lg:flex items-center gap-12">
+          <ul className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) => (
               <li key={link.name}>
                 <Link

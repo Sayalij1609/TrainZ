@@ -806,25 +806,46 @@ body {
   width: 350px;
 }
 
-/* ===== Hero Event Card (Bottom Left) ===== */
+/* ===== Hero Event Card (Bottom Left) - Minimized ===== */
 .hero-event-card {
   position: absolute;
-  bottom: 5rem;
-  left: 2rem;
+  bottom: 4rem;
+  left: 3rem;
   z-index: 40;
-  max-width: 400px;
+  max-width: 320px;
 }
 
 .hero-event-card .event-info-panel-v2 {
-  padding: 1.8rem 2rem;
+  padding: 1.2rem 1.5rem;
+  background: rgba(255, 255, 255, 0.015);
 }
 
 .hero-event-card .info-row-v2 {
-  margin-bottom: 1.2rem;
+  gap: 1.2rem;
+  margin-bottom: 0.8rem;
+}
+
+.hero-event-card .info-icon-v2 {
+  font-size: 1.4rem;
+}
+
+.hero-event-card .info-text-v2 h4 {
+  font-size: 0.55rem;
+  margin-bottom: 0.2rem;
+}
+
+.hero-event-card .info-text-v2 p {
+  font-size: 0.95rem;
 }
 
 .hero-event-card .info-row-v2:last-child {
   margin-bottom: 0;
+}
+
+/* Navbar Premium Polish */
+nav.fixed {
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
 }
 
 /* ===== Rounds Section - Horizontal Single-Row Layout ===== */
