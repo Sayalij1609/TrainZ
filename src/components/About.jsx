@@ -57,7 +57,7 @@ export default function About() {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center w-full">
 
           {/* Left Column: Event Description Content */}
-          <div className="space-y-10 text-left">
+          <div className="space-y-10 text-justify">
             <div className="space-y-8 max-w-2xl text-gray-300 font-poppins text-lg md:text-xl leading-relaxed">
               <p>
                 <span className="text-neon-red font-bold">Train Z</span> is a survival-driven technical battleground inspired by the intensity of <span className="text-white font-bold">Train to Busan</span>.

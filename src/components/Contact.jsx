@@ -36,10 +36,6 @@ export default function Contact() {
   return (
     <section id="contact" className="standard-section overflow-hidden">
 
-      {/* Persistent Section Identity Background Text */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full text-center opacity-[0.015] pointer-events-none select-none z-0">
-        <span className="text-[15vw] font-black text-white whitespace-nowrap tracking-[0.3em]">STAY_CONNECTED</span>
-      </div>
 
       <div className="max-w-7xl w-full mx-auto relative z-10 flex flex-col items-center justify-center gap-20">
 
