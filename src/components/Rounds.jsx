@@ -6,9 +6,8 @@ const rounds = [
     id: 1,
     title: "Round 1: The Zombie Zone",
     subtitle: "Infection Detection",
-    description: "A survival-based elimination round testing coordination, speed, and teamwork through three challenges:",
     details: [
-      "Creepy Footprints, where teams navigate a marked path while safeguarding puzzle pieces and assembling them at the end.",
+      "A survival-based elimination round testing coordination, speed, and teamwork through three challenges : Creepy Footprints, where teams navigate a marked path while safeguarding puzzle pieces and assembling them at the end.",
       "Graveyard Stacking, a fast-paced cup stacking face-off against an opposing team.",
       "Cursed Cups, a rope-coordination task requiring teams to lift and move a cup without direct contact."
     ],

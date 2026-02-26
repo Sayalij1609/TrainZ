@@ -46,24 +46,11 @@ export default function Contact() {
         {/* Heading Section */}
         <div className="section-heading-wrapper !mb-0">
           <div className="inline-block relative">
-            <motion.h2
-              animate={{
-                textShadow: [
-                  "0 0 10px rgba(255,0,51,0.3)",
-                  "0 0 30px rgba(255,0,51,0.7)",
-                  "0 0 10px rgba(255,0,51,0.3)"
-                ],
-                scale: [1, 1.02, 1]
-              }}
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
+            <h2
               className="text-white font-roboto-slab font-black text-3xl md:text-5xl uppercase tracking-wider"
             >
               Connect With Us
-            </motion.h2>
+            </h2>
             <div className="mt-4 h-[2px] w-full bg-gradient-to-r from-transparent via-neon-red to-transparent shadow-[0_0_20px_#FF0033]" />
           </div>
         </div>

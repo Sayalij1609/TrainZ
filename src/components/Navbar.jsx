@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-scroll';
 import logo from '../assets/logo.png';
-import brochure from '../assets/brochure.pdf';
 
 const navLinks = [
   { name: 'Home', to: 'home' },
@@ -72,17 +71,8 @@ export default function Navbar() {
           <motion.img
             src={logo}
             alt="TrainZ Logo"
-            animate={{
-              scale: [1, 1.05, 1],
-              filter: [
-                'drop-shadow(0 0 10px rgba(255,0,33,0.3))',
-                'drop-shadow(0 0 25px rgba(255,0,33,0.6))',
-                'drop-shadow(0 0 10px rgba(255,0,33,0.3))'
-              ]
-            }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
             whileHover={{ scale: 1.1, filter: 'drop-shadow(0 0 30px rgba(255,0,33,0.8))' }}
-            className="h-16 w-auto transition-all duration-300"
+            className="h-16 w-auto transition-all duration-300 drop-shadow-[0_0_10px_rgba(255,0,33,0.3)]"
           />
         </Link>
 
@@ -98,41 +88,17 @@ export default function Navbar() {
                   offset={-80}
                   duration={500}
                   activeClass="navbar-active"
-                  className="relative group cursor-pointer font-orbitron font-black text-sm tracking-[0.4em] text-white/70 hover:text-neon-red transition-all duration-300 uppercase block"
+                  className="relative group cursor-pointer font-roboto-slab font-black text-sm tracking-[0.4em] text-white/70 hover:text-neon-red transition-all duration-300 uppercase block"
                 >
-                  <motion.span
-                    animate={{
-                      textShadow: [
-                        "0 0 0px rgba(255,0,51,0)",
-                        "0 0 10px rgba(255,0,51,0.5)",
-                        "0 0 0px rgba(255,0,51,0)"
-                      ]
-                    }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                    className="inline-block"
-                  >
+                  <span className="inline-block">
                     {link.name}
-                  </motion.span>
+                  </span>
                   {/* Underline Animation */}
                   <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-neon-red transform group-hover:w-full transition-all duration-300 ease-out shadow-[0_0_10px_#FF0033]" />
                 </Link>
               </li>
             ))}
           </ul>
-        </div>
-
-        {/* Desktop Download Button - Right End */}
-        <div className="hidden lg:block ml-8">
-          <a
-            href={brochure}
-            download="TrainZ_Mission_Brief.pdf"
-            className="btn-101 !w-auto !min-w-0 !py-1 !px-4 !text-sm !tracking-[0.4em] font-orbitron font-black"
-          >
-            <svg>
-              <rect x="0" y="0" width="100%" height="100%"></rect>
-            </svg>
-            <span>DOWNLOAD BROCHURE</span>
-          </a>
         </div>
 
         {/* Mobile Toggle */}
@@ -190,24 +156,14 @@ export default function Navbar() {
                         offset={-80}
                         duration={500}
                         onClick={() => setIsOpen(false)}
-                        className="block text-white font-orbitron font-black text-2xl hover:text-neon-red transition-all duration-300 tracking-widest uppercase border-l-2 border-transparent hover:border-neon-red pl-4"
+                        className="block text-white font-roboto-slab font-black text-2xl hover:text-neon-red transition-all duration-300 tracking-widest uppercase border-l-2 border-transparent hover:border-neon-red pl-4"
                       >
                         {link.name}
                       </Link>
                     </motion.div>
                   ))}
 
-                  {/* Mobile Mobile Download Button */}
-                  <motion.div variants={itemVariants} className="pt-6">
-                    <a
-                      href={brochure}
-                      download="TrainZ_Mission_Brief.pdf"
-                      onClick={() => setIsOpen(false)}
-                      className="block text-neon-red font-orbitron font-black text-lg tracking-widest uppercase border-l-2 border-neon-red pl-4"
-                    >
-                      DOWNLOAD BROCHURE
-                    </a>
-                  </motion.div>
+
                 </div>
 
                 <div className="mt-20 border-t border-white/5 pt-8">

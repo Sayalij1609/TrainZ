@@ -18,6 +18,7 @@ export default {
         'orbitron': ['Orbitron', 'sans-serif'],
         'rajdhani': ['Rajdhani', 'sans-serif'],
         'montserrat': ['Montserrat', 'sans-serif'],
+        'roboto-slab': ['Roboto Slab', 'serif'],
       },
     },
   },

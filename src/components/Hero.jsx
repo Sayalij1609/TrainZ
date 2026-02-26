@@ -13,7 +13,7 @@ export default function Hero() {
   const containerRef = useRef(null);
 
   return (
-    <section id="home" ref={containerRef} className="relative h-screen flex flex-col items-center justify-start pt-32 overflow-hidden bg-black">
+    <section id="home" ref={containerRef} className="relative h-screen flex flex-col items-center justify-start overflow-hidden bg-black">
       {/* Cinematic Background Layer */}
       <motion.div
         className="absolute inset-0 z-0"
@@ -33,7 +33,7 @@ export default function Hero() {
         <div className="absolute top-[-20%] right-[-5%] w-[40%] h-[140%] bg-neon-red/5 blur-[150px] rotate-[-25deg]" />
 
         {/* Floating Dust Particles */}
-        {[...Array(40)].map((_, i) => (
+        {[...Array(15)].map((_, i) => (
           <motion.div
             key={i}
             initial={{
@@ -57,7 +57,7 @@ export default function Hero() {
       </div>
 
       {/* ── Top Corner Logos ── */}
-      <div className="absolute top-32 left-8 z-40">
+      <div className="absolute top-12 left-8 z-40">
         <motion.img
           src={convergesLogo}
           alt="Converges'26"
@@ -67,67 +67,45 @@ export default function Hero() {
           className="hero-corner-logo hero-corner-logo--zoomed"
         />
       </div>
-      <div className="absolute top-32 right-8 z-40">
+      <div className="absolute top-4 -right-6 z-40">
         <motion.img
-          src={rcpitLogo}
-          alt="RCPIT"
+          src={dataPolarisLogo}
+          alt="Data Polaris"
           initial={{ opacity: 0, x: 30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 2, duration: 1 }}
-          className="hero-corner-logo"
+          className="hero-corner-logo hero-corner-logo--xl"
         />
       </div>
 
-      <div className="relative z-30 flex flex-col items-center px-6 w-full max-w-6xl">
-        {/* Central Logo with Persistent Red Glow */}
-        <motion.div
-          initial={{ scale: 0.8, opacity: 0, filter: 'blur(20px)' }}
-          animate={{ scale: 1, opacity: 1, filter: 'blur(0px)' }}
-          transition={{ duration: 1.8, ease: "easeOut" }}
-          className="relative mb-12"
-        >
-          <motion.img
-            src={logo}
-            alt="TrainZ Logo"
-            animate={{
-              filter: [
-                'drop-shadow(0 0 20px rgba(255,0,51,0.5))',
-                'drop-shadow(0 0 60px rgba(255,0,51,0.9))',
-                'drop-shadow(0 0 20px rgba(255,0,51,0.5))'
-              ],
-              scale: [1, 1.02, 1]
-            }}
-            transition={{
-              duration: 4,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-            className="w-80 md:w-[550px] h-auto pointer-events-none"
-          />
-        </motion.div>
+      <div className="relative z-30 flex flex-col items-center px-6 w-full max-w-6xl h-full pt-24 pb-32">
+        {/* Central Logo + Tagline */}
+        <div className="flex-grow flex flex-col items-center justify-center">
+          <motion.div
+            initial={{ scale: 0.8, opacity: 0, filter: 'blur(20px)' }}
+            animate={{ scale: 1, opacity: 1, filter: 'blur(0px)' }}
+            transition={{ duration: 1.8, ease: "easeOut" }}
+            className="relative"
+          >
+            <img
+              src={logo}
+              alt="TrainZ Logo"
+              className="w-80 md:w-[550px] h-auto pointer-events-none filter drop-shadow-[0_0_30px_rgba(255,0,51,0.6)]"
+            />
+          </motion.div>
 
-        {/* Tactical Tagline - Maximized spacing for premium feel */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 1.2, duration: 1.5 }}
-          className="text-center mt-12"
-        >
-          <h1 className="text-white font-roboto-slab font-black text-3xl md:text-5xl uppercase tracking-wider">
-            ARRIVAL IS THE ONLY <span className="text-red-600 drop-shadow-[0_0_20px_#FF0033] animate-pulse">SURVIVAL</span>
-          </h1>
-        </motion.div>
-
-        {/* Data Polaris Credit */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2.5, duration: 1 }}
-          className="hero-organized-by"
-        >
-          <span className="hero-organized-label">Organized by</span>
-          <img src={dataPolarisLogo} alt="Data Polaris" className="hero-dp-logo hero-dp-logo--zoomed" />
-        </motion.div>
+          {/* Tagline - directly below logo */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 1.2, duration: 1.5 }}
+            className="text-center mt-6"
+          >
+            <h1 className="text-white font-roboto-slab font-black text-3xl md:text-5xl uppercase tracking-wider">
+              ARRIVAL IS THE ONLY <span className="text-red-600 drop-shadow-[0_0_20px_#FF0033] animate-pulse">SURVIVAL</span>
+            </h1>
+          </motion.div>
+        </div>
       </div>
 
       {/* Global Filter for Button Glow (Keeping for other potential uses) */}
@@ -169,6 +147,45 @@ export default function Hero() {
         </div>
       </motion.div>
 
+      {/* Register Here Button - Bottom Left */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 2.8, duration: 1 }}
+        className="hero-register-btn"
+      >
+        <a
+          href="https://converges.rcpit.ac.in/events/1772000508269"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-101 !w-auto !min-w-0 !py-2 !px-5 !text-sm !tracking-[0.4em] font-roboto-slab font-black"
+        >
+          <svg>
+            <rect x="0" y="0" width="100%" height="100%"></rect>
+          </svg>
+          <span>REGISTER HERE</span>
+        </a>
+      </motion.div>
+
+      {/* Download Brochure Button - Bottom Right */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 2.8, duration: 1 }}
+        className="hero-brochure-btn"
+      >
+        <a
+          href={brochure}
+          download="TrainZ_Mission_Brief.pdf"
+          className="btn-101 !w-auto !min-w-0 !py-2 !px-5 !text-sm !tracking-[0.4em] font-roboto-slab font-black"
+        >
+          <svg>
+            <rect x="0" y="0" width="100%" height="100%"></rect>
+          </svg>
+          <span>DOWNLOAD BROCHURE</span>
+        </a>
+      </motion.div>
+
       {/* Mission Controller Status Indicator */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -178,21 +195,16 @@ export default function Hero() {
       >
         <div className="flex gap-2 mb-4">
           {[...Array(3)].map((_, i) => (
-            <motion.div
+            <div
               key={i}
-              animate={{ opacity: [0.2, 1, 0.2] }}
-              transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.3 }}
-              className="w-1.5 h-1.5 bg-neon-red rounded-full shadow-[0_0_8px_#FF0033]"
+              className="w-1.5 h-1.5 bg-neon-red rounded-full shadow-[0_0_8px_#FF0033] animate-pulse"
+              style={{ animationDelay: `${i * 0.3}s` }}
             />
           ))}
         </div>
         <span className="tech-readout text-[8px] tracking-[0.8em] text-white/30">SYSTEM_ACTIVATED_V4.0</span>
-        <motion.div
-          animate={{ scaleY: [0, 1, 0] }}
-          transition={{ duration: 2.5, repeat: Infinity }}
-          className="w-[1px] h-12 bg-gradient-to-b from-neon-red to-transparent mt-4 origin-top"
-        />
+        <div className="w-[1px] h-12 bg-gradient-to-b from-neon-red to-transparent mt-4" />
       </motion.div>
-    </section>
+    </section >
   );
 }

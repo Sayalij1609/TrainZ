@@ -15,8 +15,8 @@
   --color-terminal-green: #00FF41;
 
   /* Spacing Tokens */
-  --section-spacing: 140px;
-  --heading-gap: 80px;
+  --section-spacing: 30px;
+  --heading-gap: 25px;
 
   --font-orbitron: 'Orbitron', sans-serif;
   --font-rajdhani: 'Rajdhani', sans-serif;
@@ -192,8 +192,6 @@
 .standard-section {
   padding: var(--section-spacing) 1.5rem !important;
   width: 100%;
-  min-height: 100vh;
-  /* Ensure full viewport sections for better spacing */
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -778,7 +776,7 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 0rem;
-  margin-top: 2rem;
+  margin-top: 0.5rem;
 }
 
 .hero-organized-label {
@@ -802,15 +800,35 @@ body {
   width: 240px;
 }
 
+.hero-corner-logo--xl {
+  width: 280px;
+}
+
 .hero-dp-logo--zoomed {
   width: 350px;
+}
+
+/* Hero Brochure Button - Bottom Right */
+.hero-brochure-btn {
+  position: absolute;
+  bottom: 4rem;
+  right: 3rem;
+  z-index: 40;
+}
+
+/* Hero Register Button - Bottom Left */
+.hero-register-btn {
+  position: absolute;
+  bottom: 4rem;
+  left: 3rem;
+  z-index: 40;
 }
 
 /* ===== Hero Event Card (Bottom Left) - Minimized ===== */
 .hero-event-card {
   position: absolute;
-  bottom: 4rem;
-  left: 3rem;
+  bottom: 12rem;
+  right: 3rem;
   z-index: 40;
   max-width: 320px;
 }
@@ -965,6 +983,8 @@ nav.fixed {
   filter: blur(140px);
   opacity: 0.08;
   pointer-events: none;
+  will-change: transform;
+  transform: translateZ(0);
   animation: unified-orb-drift infinite ease-in-out;
 }
 
@@ -1034,12 +1054,10 @@ nav.fixed {
       rgba(255, 0, 51, 0.8) 35%,
       rgba(255, 0, 51, 0.3) 60%,
       transparent 80%);
-  box-shadow:
-    0 0 6px rgba(255, 0, 51, 0.9),
-    0 0 15px rgba(255, 0, 51, 0.5),
-    0 0 30px rgba(255, 0, 51, 0.2);
-  animation: unified-particle-float infinite ease-in-out,
-    unified-particle-shimmer 3s infinite ease-in-out;
+  box-shadow: 0 0 6px rgba(255, 0, 51, 0.9);
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  animation: unified-particle-float infinite ease-in-out;
 }
 
 @keyframes unified-particle-float {
@@ -1094,6 +1112,8 @@ nav.fixed {
   inset: 0;
   z-index: 2;
   pointer-events: none;
+  will-change: transform;
+  transform: translateZ(0);
   background: linear-gradient(to right,
       transparent,
       rgba(255, 255, 255, 0.02) 45%,
@@ -1181,7 +1201,7 @@ nav.fixed {
   gap: 2rem;
   width: 100%;
   justify-content: center;
-  align-items: flex-start;
+  align-items: stretch;
   position: relative;
   z-index: 5;
 }
@@ -1198,10 +1218,13 @@ nav.fixed {
 /* === The card box itself === */
 .round-card-box {
   width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   background: rgba(255, 255, 255, 0.02);
   box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 2px solid rgba(255, 255, 255, 0.06);
   border-radius: 14px;
   position: relative;
   overflow: hidden;
@@ -1235,9 +1258,9 @@ nav.fixed {
   padding: 2rem 1.8rem;
   display: flex;
   flex-direction: column;
+  flex: 1;
   font-family: var(--font-roboto-slab);
   text-align: left;
-  min-height: 380px;
 }
 
 /* Header row: subtitle + icon */
@@ -1667,7 +1690,13 @@ nav.fixed {
 
 .timeline-vertical-section .tech-card {
   width: 460px;
+  height: auto;
   margin: 0 60px;
+}
+
+.timeline-vertical-section .tech-card-inner {
+  width: 100%;
+  height: auto;
 }
 
 .rounds-horizontal-section .tech-card-inner,
@@ -1676,8 +1705,16 @@ nav.fixed {
   justify-content: flex-start !important;
   align-items: flex-start !important;
   text-align: left !important;
-  border: 1px solid rgba(255, 0, 51, 0.15) !important;
+  border: 2px solid rgba(255, 0, 51, 0.35) !important;
   background: rgba(10, 10, 10, 0.6) !important;
+  box-shadow: 0 0 15px rgba(255, 0, 51, 0.1), inset 0 0 20px rgba(255, 0, 51, 0.03);
+  transition: all 0.4s ease;
+}
+
+.rounds-horizontal-section .tech-card-inner:hover,
+.timeline-vertical-section .tech-card-inner:hover {
+  border-color: rgba(255, 0, 51, 0.6) !important;
+  box-shadow: 0 0 25px rgba(255, 0, 51, 0.25), 0 0 50px rgba(255, 0, 51, 0.1), inset 0 0 30px rgba(255, 0, 51, 0.05);
 }
 
 .rounds-horizontal-section .tech-card-inner::after,
@@ -1888,6 +1925,15 @@ nav.fixed {
   justify-content: center !important;
   align-items: center !important;
   text-align: center !important;
+  border: 2px solid rgba(255, 0, 51, 0.35) !important;
+  background: rgba(10, 10, 10, 0.6) !important;
+  box-shadow: 0 0 15px rgba(255, 0, 51, 0.1), inset 0 0 20px rgba(255, 0, 51, 0.03);
+  transition: all 0.4s ease;
+}
+
+.prizes-podium-container .tech-card-inner:hover {
+  border-color: rgba(255, 0, 51, 0.6) !important;
+  box-shadow: 0 0 25px rgba(255, 0, 51, 0.25), 0 0 50px rgba(255, 0, 51, 0.1), inset 0 0 30px rgba(255, 0, 51, 0.05);
 }
 
 .rank-1-wrapper .tech-card {
@@ -2096,7 +2142,7 @@ nav.fixed {
 .organizers-card {
   background: rgba(255, 255, 255, 0.02);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 0, 51, 0.15);
+  border: 2px solid rgba(255, 0, 51, 0.3);
   padding: 2rem 1.5rem;
   display: flex;
   flex-direction: column;
@@ -2105,14 +2151,14 @@ nav.fixed {
   position: relative;
   width: 240px;
   border-radius: 12px;
-  box-shadow: 0 0 8px rgba(255, 0, 51, 0.05);
+  box-shadow: 0 0 12px rgba(255, 0, 51, 0.1), inset 0 0 15px rgba(255, 0, 51, 0.03);
 }
 
 .organizers-card:hover {
   transform: translateY(-8px);
   background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 0, 51, 0.5);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 25px rgba(255, 0, 51, 0.2), inset 0 0 15px rgba(255, 0, 51, 0.03);
+  border-color: rgba(255, 0, 51, 0.6);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 30px rgba(255, 0, 51, 0.3), 0 0 60px rgba(255, 0, 51, 0.1), inset 0 0 20px rgba(255, 0, 51, 0.05);
 }
 
 .member-photo-wrapper {
@@ -2316,7 +2362,7 @@ nav.fixed {
 .contact-card-v2 {
   background: rgba(255, 255, 255, 0.02);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 0, 51, 0.15);
+  border: 1px solid rgba(255, 0, 51, 0.3);
   padding: 2.5rem 1.5rem;
   border-radius: 10px;
   display: flex;
@@ -2324,14 +2370,14 @@ nav.fixed {
   align-items: center;
   text-decoration: none;
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  box-shadow: 0 0 8px rgba(255, 0, 51, 0.05);
+  box-shadow: 0 0 12px rgba(255, 0, 51, 0.1), inset 0 0 15px rgba(255, 0, 51, 0.03);
 }
 
 .contact-card-v2:hover {
   transform: translateY(-8px);
   background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 0, 51, 0.5);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 25px rgba(255, 0, 51, 0.2), inset 0 0 15px rgba(255, 0, 51, 0.03);
+  border-color: rgba(255, 0, 51, 0.6);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 30px rgba(255, 0, 51, 0.3), 0 0 60px rgba(255, 0, 51, 0.1), inset 0 0 20px rgba(255, 0, 51, 0.05);
 }
 
 .card-icon-v2 {
@@ -2401,14 +2447,15 @@ nav.fixed {
 
 /* Footer Redesign Styles */
 .footer-redesign-wrapper {
-  background: #000000;
-  border-top: 1px solid rgba(255, 0, 51, 0.2);
+  background: linear-gradient(180deg, rgba(20, 0, 5, 0.95) 0%, rgba(10, 0, 0, 1) 50%, #000000 100%);
+  border-top: 2px solid rgba(255, 0, 51, 0.3);
   position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  box-shadow: inset 0 20px 60px rgba(255, 0, 51, 0.05);
 }
 
 .footer-glow-top {
@@ -2592,15 +2639,15 @@ nav.fixed {
 .divider-glow-v2 {
   border: none;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
-  margin: 4rem 0 2rem;
+  margin: 1rem 0;
   box-shadow: 0 -1px 10px rgba(255, 255, 255, 0.02);
 }
 
 .footer-bottom-v2 {
-  font-family: var(--font-mono);
+  font-family: var(--font-roboto-slab);
   font-size: 0.7rem;
   color: rgba(255, 255, 255, 0.15);
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.2em;
   text-align: center;
 }

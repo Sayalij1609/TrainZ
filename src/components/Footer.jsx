@@ -25,88 +25,37 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="footer-redesign-wrapper relative min-h-[500px] flex flex-col justify-center bg-transparent">
+    <footer className="footer-redesign-wrapper relative flex flex-col justify-center bg-transparent py-4 font-roboto-slab">
       {/* Background Layers removed in favor of UnifiedBackground */}
 
       <div className="footer-glow-top" />
 
-      <div className="max-w-7xl w-full mx-auto relative z-10 px-6">
-        <div className="footer-grid-three-col">
+      <div className="max-w-7xl w-full mx-auto relative z-10 px-6 text-center">
+        <div className="flex flex-col items-center gap-2">
 
-          {/* Column 1: Brand & Identity */}
-          <div className="flex flex-col items-center justify-center text-center space-y-6">
-            <Link to="home" smooth={true} className="cursor-pointer inline-flex items-center transition-transform hover:scale-110 duration-500">
-              <img src={logo} alt="TrainZ" className="h-14 w-auto filter drop-shadow-[0_0_20px_rgba(255,0,33,0.8)]" />
-            </Link>
+          {/* Logo */}
+          <Link to="home" smooth={true} className="cursor-pointer inline-flex items-center transition-transform hover:scale-110 duration-500">
+            <img src={logo} alt="TrainZ" className="h-14 w-auto filter drop-shadow-[0_0_20px_rgba(255,0,33,0.8)]" />
+          </Link>
 
-            <div className="space-y-4 flex flex-col items-center">
-              <p className="text-neon-red font-roboto-slab text-base font-bold leading-relaxed max-w-xs px-2 drop-shadow-[0_0_10px_rgba(255,0,51,0.2)]">
-                TrainZ – The Ultimate Survival Tech Challenge at Converges2026.
-              </p>
+          {/* Tagline */}
+          <p className="text-neon-red font-roboto-slab text-base font-bold leading-relaxed max-w-md drop-shadow-[0_0_10px_rgba(255,0,51,0.2)]">
+            TrainZ – The Ultimate Survival Tech Challenge at Converges2026.
+          </p>
 
-              <div className="space-y-2">
-                <p className="footer-status-tag-red font-bold">
-                  <span className="w-1.5 h-[1.5px] bg-red-600"></span>
-                  RCPIT, Shirpur
-                </p>
-                <p className="footer-status-tag-red font-bold">
-                  <span className="w-1.5 h-[1.5px] bg-red-600"></span>
-                  6th & 7th March
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Column 2: Navigation Nodes */}
-          <div className="flex flex-col items-center justify-center text-center">
-            <h4 className="footer-heading-v2-red">Navigation</h4>
-            <div className="footer-nav-2col mx-auto justify-items-center">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  to={link.to}
-                  smooth={true}
-                  className="footer-nav-link-v2-red"
-                >
-                  {link.name}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* Column 3: Social Uplink */}
-          <div className="flex flex-col items-center justify-center text-center">
-            <h4 className="footer-heading-v2-red">Transmission</h4>
-            <div className="footer-social-row justify-center mb-6">
-              {socialLinks.map((social, index) => (
-                <motion.a
-                  key={index}
-                  href={social.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="footer-social-btn-v2"
-                  title={social.label}
-                  whileHover={{ scale: 1.25, color: '#FF0033' }}
-                >
-                  <social.icon />
-                </motion.a>
-              ))}
-            </div>
-
-            <div className="mt-4">
-              <div className="flex items-center justify-center gap-3">
-                <div className="w-2 h-2 bg-red-600 rounded-full animate-pulse shadow-[0_0_12px_rgba(255,0,51,0.9)]" />
-                <span className="tech-readout text-[10px] text-red-600 font-bold tracking-[0.4em]">SYSTEM_STABLE_V6</span>
-              </div>
-            </div>
+          {/* Info */}
+          <div className="flex items-center gap-6 text-white text-sm font-roboto-slab">
+            <span>RCPIT, Shirpur</span>
+            <span className="text-neon-red">•</span>
+            <span>6th & 7th March 2026</span>
           </div>
         </div>
 
         <hr className="divider-glow-v2 opacity-50" />
 
-        <div className="footer-bottom-v2 flex flex-col items-center gap-4">
-          <p className="tracking-[0.3em] font-bold text-red-600/30">
-            © {currentYear} TRAINZ | ORGANIZED BY DATA POLARIS | CONVERGES2026 | ALL RIGHTS RESERVED
+        <div className="footer-bottom-v2 flex flex-col items-center gap-1">
+          <p className="tracking-[0.3em] font-black text-white text-xs">
+            © {currentYear} TrainZ | Organized by Data Polaris | Converges2k26 | All Rights Reserved
           </p>
         </div>
       </div>

@@ -3,7 +3,7 @@ import React, { useMemo } from 'react';
 const UnifiedBackground = ({ children }) => {
     // Pre-compute particle positions so they don't change on re-render
     const particles = useMemo(() =>
-        Array.from({ length: 120 }).map((_, i) => ({
+        Array.from({ length: 40 }).map((_, i) => ({
             id: i,
             left: `${Math.random() * 100}%`,
             top: `${Math.random() * 100}%`,

@@ -10,7 +10,7 @@ import Organizers from './components/Organizers';
 import FAQ from './components/FAQ';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import Background from './components/Background';
+
 import UnifiedBackground from './components/UnifiedBackground';
 import logo from './assets/logo.png';
 
@@ -79,9 +79,7 @@ function App() {
   return (
     <div className="bg-black min-h-screen selection:bg-neon-red selection:text-white">
       {/* Global Cinematic Layers */}
-      <Background />
-      <div className="fixed inset-0 pointer-events-none z-[9998] crt-effect opacity-30" />
-      <div className="fixed inset-0 pointer-events-none z-[9997] bg-scanlines opacity-20" />
+
 
       <Preloader />
       <Navbar />
