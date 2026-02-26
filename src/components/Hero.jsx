@@ -78,7 +78,7 @@ export default function Hero() {
         />
       </div>
 
-      <div className="relative z-30 flex flex-col items-center px-6 w-full max-w-6xl h-full pt-24 pb-32">
+      <div className="relative z-30 flex flex-col items-center px-6 w-full max-w-6xl h-full pt-20 md:pt-24 pb-48 md:pb-32">
         {/* Central Logo + Tagline */}
         <div className="flex-grow flex flex-col items-center justify-center">
           <motion.div
@@ -90,7 +90,7 @@ export default function Hero() {
             <img
               src={logo}
               alt="TrainZ Logo"
-              className="w-80 md:w-[550px] h-auto pointer-events-none filter drop-shadow-[0_0_30px_rgba(255,0,51,0.6)]"
+              className="w-64 md:w-[550px] h-auto pointer-events-none filter drop-shadow-[0_0_30px_rgba(255,0,51,0.6)]"
             />
           </motion.div>
 
