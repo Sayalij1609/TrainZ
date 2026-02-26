@@ -140,7 +140,7 @@ export default function Navbar() {
                 initial="closed"
                 animate="open"
                 exit="closed"
-                className="fixed top-0 right-0 h-full w-[320px] bg-[#0a0a0a]/95 backdrop-blur-2xl border-l border-neon-red/30 z-[105] p-10 flex flex-col shadow-[-20px_0_50px_rgba(0,0,0,0.8)]"
+                className="fixed top-0 right-0 h-full w-[320px] bg-gradient-to-b from-[#1a1a1a]/95 to-black/95 backdrop-blur-2xl border-l border-neon-red/30 z-[105] p-10 flex flex-col shadow-[-20px_0_50px_rgba(0,0,0,0.8)]"
               >
                 {/* HUD Decorative Elements */}
                 <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none opacity-20">
@@ -169,9 +169,13 @@ export default function Navbar() {
                   />
                 </div>
 
-                <div className="flex-grow flex flex-col justify-center gap-6">
+                <div className="flex-grow flex flex-col justify-center">
                   {navLinks.map((link) => (
-                    <motion.div key={link.name} variants={itemVariants}>
+                    <motion.div
+                      key={link.name}
+                      variants={itemVariants}
+                      className="border-b border-neon-red/40 last:border-b-0"
+                    >
                       <Link
                         to={link.to}
                         spy={true}
@@ -180,7 +184,7 @@ export default function Navbar() {
                         duration={500}
                         onClick={() => setIsOpen(false)}
                         activeClass="navbar-mobile-active"
-                        className="group relative block text-white/70 font-roboto-slab font-black text-2xl hover:text-neon-red transition-all duration-300 tracking-[0.2em] uppercase pl-6 border-l-2 border-transparent hover:border-neon-red"
+                        className="group relative block py-4 text-white/70 font-roboto-slab font-black text-xl hover:text-neon-red transition-all duration-300 tracking-[0.2em] uppercase pl-6 border-l-2 border-transparent hover:border-neon-red"
                       >
                         <span className="relative z-10">{link.name}</span>
                         {/* Glow effect on hover */}
