@@ -5,7 +5,7 @@ const prizeData = [
   {
     rank: 1,
     title: "1st Winner",
-    amount: "Prize Amount To Be Announced",
+    amount: "₹5,000",
     description: "The ultimate survivor's reward for mastering the grid and reaching the final station.",
     icon: FaTrophy,
     glowClass: "glow-gold",
@@ -14,7 +14,7 @@ const prizeData = [
   {
     rank: 2,
     title: "2nd Winner",
-    amount: "Revealing Soon",
+    amount: "₹3,000",
     description: "Exceptional performance in technical and strategic survival challenges.",
     icon: FaMedal,
     glowClass: "glow-silver",
@@ -23,7 +23,7 @@ const prizeData = [
   {
     rank: 3,
     title: "3rd Winner",
-    amount: "Revealing Soon",
+    amount: "₹2,000",
     description: "Demonstrative resilience and teamwork throughout the infection zones.",
     icon: FaAward,
     glowClass: "glow-bronze",
